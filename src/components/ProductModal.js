@@ -2,26 +2,15 @@ import React, { useEffect, useState } from 'react'
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBan, faTrash, faWarning } from '@fortawesome/free-solid-svg-icons'
-import { faChartSimple, faCrow, faGear, faTreeCity, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faBan } from '@fortawesome/free-solid-svg-icons'
 import {
     FaBox,
-    FaCross,
-    FaEnvelope,
-    FaFacebook,
     FaInfo,
-    FaKey,
     FaMoneyBill,
-    FaSearch,
-    FaTrash,
-    FaUser,
-    FaXbox,
 } from "react-icons/fa";
-import { setSelectionRange } from '@testing-library/user-event/dist/utils';
 import { CREATE_PRODUCT, UPDATE_PRODUCT_BY_ID } from '../services/productService';
 import { ThreeDots } from 'react-loader-spinner';
 import { toast } from 'react-toastify';
-import { Form } from 'react-bootstrap';
 import { UPLOAD_FILE } from '../services/fileService';
 const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => {
 
@@ -29,7 +18,7 @@ const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => 
     const [description, setDescription] = useState()
     const [price, setPrice] = useState()
     // for fileupload 
-    const [selectedFile, setSelectedFile] = useState(null)
+    // const [selectedFile, setSelectedFile] = useState(null)
     const [allFiles, setAllFiles] = useState([])
     const [selectedImage, setSelectedImage] = useState(null)
     const [isLoading, setIsLoading] = useState(false)
@@ -57,7 +46,7 @@ const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => 
         categoryId: updatedProduct?.category?.id ?
             updatedProduct.category.id
             : 2,
-        images: allImageUrls.length > 0 ? allImageUrls : new Array()
+        images: allImageUrls.length > 0 ? allImageUrls : []
     }
     const handleCreateNewProduct = async () => {
         setIsLoading(true);
@@ -79,7 +68,7 @@ const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => 
                 );
             }
             product.images = imageResponses;
-            const res = updatedProduct ?
+            updatedProduct ?
                 await UPDATE_PRODUCT_BY_ID(updatedProduct.id, product)
                 : await CREATE_PRODUCT(product);
 
@@ -94,7 +83,7 @@ const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => 
     const handleImageChange = (e) => {
         let allInputFiles = [...e.target.files]
         setAllFiles(allInputFiles) // save files that user input 
-        setSelectedFile(allInputFiles[0])
+        // setSelectedFile(allInputFiles[0])
         let imageUrl = URL.createObjectURL(allInputFiles[0])
         setSelectedImage(imageUrl)
         setAllImageUrls(allInputFiles.map(file => URL.createObjectURL(file)))
@@ -153,7 +142,7 @@ const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => 
                                         selectedImage :
                                         "https://cdn3d.iconscout.com/3d/premium/thumb/image-6073772-4996992.png"
                                 }
-                                alt="Profile Picture"
+                                alt="Profile Preview"
                             />
                         </label>
                         {/* here we listing a smaller images  */}
@@ -167,7 +156,7 @@ const ProductModal = ({ updatedProduct, showModal, handleCloseProductForm }) => 
                                                 className="img-fluid img-thumbnail"
                                                 width="50px "
                                                 src={urlString}
-                                                alt="Profile Picture"
+                                                alt="Profile"
                                                 onClick={handleSmallImageClicked}
                                             />
                                             <div

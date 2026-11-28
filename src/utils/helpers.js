@@ -9,7 +9,7 @@ export const handleLongText = (text="", number=0) => {
 
 // this will fix the array of images with [" "]
 export const correctImageUrls = (images) => {
-    if (images.length == 1) {
+    if (images.length === 1) {
         let imageArrays = JSON.parse(images[0])
         images[0] = imageArrays[0]
     } else {
