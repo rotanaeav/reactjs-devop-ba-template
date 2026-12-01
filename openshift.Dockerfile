@@ -1,10 +1,11 @@
 # Stage 1: Build React app
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY src ./src
 COPY public ./public
+COPY index.html ./index.html
 RUN npm run build
 
 # Stage 2: Nginx for production
@@ -14,7 +15,7 @@ FROM nginx:1.25-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy build output
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Fix permissions for OpenShift random UID
 RUN chown -R 1001:0 /usr/share/nginx/html \
